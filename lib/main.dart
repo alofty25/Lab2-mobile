@@ -1,53 +1,49 @@
 import 'package:flutter/material.dart';
+import 'screens/start_screen.dart';
 
 void main() {
-  runApp(const WanderlyApp());
+  runApp(const GameVerseApp());
 }
 
+class GameVerseApp extends StatefulWidget {
+  const GameVerseApp({super.key});
 
-class WanderlyApp extends StatelessWidget {
-  const WanderlyApp({super.key});
+  @override
+  State<GameVerseApp> createState() => _GameVerseAppState();
+}
+
+class _GameVerseAppState extends State<GameVerseApp> {
+  ThemeMode _themeMode = ThemeMode.light;
+
+  void _toggleTheme() {
+    setState(() {
+      _themeMode =
+          _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    const seedColor = Colors.deepPurple;
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        backgroundColor: const Color(0xAADBB0B0),
-        body: Center(
-          // Badge, name, tagline
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const CircleAvatar(
-                radius: 40,
-                backgroundColor: Color(0xFFD9A441),
-                child: Icon(Icons.explore, size: 40, color: Colors.white),
-              ),
-              const SizedBox(height: 16),
-              const Text(
-                'Wanderly',
-                style: TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                'Explore the world, one city at a time',
-                style: TextStyle(fontSize: 14, color: Colors.white70),
-              ),
-              const SizedBox(height: 32),
-              // button
-              ElevatedButton(
-                onPressed: () {},
-                child: const Text('Start Exploring'),
-              ),
-            ],
-          ),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: seedColor,
+          brightness: Brightness.light,
         ),
+        useMaterial3: true,
       ),
+      darkTheme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: seedColor,
+          brightness: Brightness.dark,
+        ),
+        useMaterial3: true,
+      ),
+      themeMode: _themeMode,
+      home: StartScreen(onToggleTheme: _toggleTheme),
     );
   }
 }
