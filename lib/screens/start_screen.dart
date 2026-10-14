@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'games_screen.dart';
+import 'sign_up_screen.dart';
 
 class StartScreen extends StatelessWidget {
   final VoidCallback onToggleTheme;
@@ -57,7 +57,7 @@ class StartScreen extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const GamesScreen(),
+                      builder: (context) => const SignUpScreen(),
                     ),
                   );
                 },
