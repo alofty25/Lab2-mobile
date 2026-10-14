@@ -1,9 +1,9 @@
 // ignore_for_file: avoid_print
 import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../models/destination.dart';
 import '../widgets/flag_image.dart';
-import 'flag_web_view_screen.dart';
 
 class DestinationsScreen extends StatefulWidget {
   const DestinationsScreen({super.key});
@@ -38,6 +38,15 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
     }
   }
 
+  Future<void> _openWikiUrl(String countryName) async {
+    final uri = Uri.parse(
+      'https://en.wikipedia.org/wiki/${Uri.encodeComponent(countryName)}',
+    );
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -64,18 +73,8 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
                       subtitle: Text(
                         'Capital: ${d.capital} | Region: ${d.region} | Pop: ${d.population}',
                       ),
-                      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => FlagWebViewScreen(
-                              title: d.name,
-                              url: 'https://en.wikipedia.org/wiki/${Uri.encodeComponent(d.name)}',
-                            ),
-                          ),
-                        );
-                      },
+                      trailing: const Icon(Icons.open_in_new, size: 18),
+                      onTap: () => _openWikiUrl(d.name),
                     ),
                   );
                 },
