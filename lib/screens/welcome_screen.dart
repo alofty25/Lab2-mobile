@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'games_screen.dart';
+import 'destinations_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   final String name;
@@ -41,7 +42,7 @@ class WelcomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Your gaming profile is ready!',
+                  'Where would you like to explore next?',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 16,
@@ -49,7 +50,12 @@ class WelcomeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 32),
-                ElevatedButton(
+                ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(220, 48),
+                  ),
+                  icon: const Icon(Icons.sports_esports),
+                  label: const Text('Browse Games'),
                   onPressed: () {
                     Navigator.push(
                       context,
@@ -58,7 +64,22 @@ class WelcomeScreen extends StatelessWidget {
                       ),
                     );
                   },
-                  child: const Text('Browse Games'),
+                ),
+                const SizedBox(height: 16),
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(220, 48),
+                  ),
+                  icon: const Icon(Icons.public),
+                  label: const Text('Browse Destinations'),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const DestinationsScreen(),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),
