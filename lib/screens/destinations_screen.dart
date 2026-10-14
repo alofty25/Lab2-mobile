@@ -1,7 +1,9 @@
+// ignore_for_file: avoid_print
 import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 import '../models/destination.dart';
 import '../widgets/flag_image.dart';
+import 'flag_web_view_screen.dart';
 
 class DestinationsScreen extends StatefulWidget {
   const DestinationsScreen({super.key});
@@ -54,11 +56,26 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
                   final d = destinations[index];
                   return Card(
                     child: ListTile(
-                      leading: FlagImage(url: d.flagUrl),
+                      leading: FlagImage(
+                        url: d.flagUrl,
+                        countryName: d.name,
+                      ),
                       title: Text(d.name),
                       subtitle: Text(
                         'Capital: ${d.capital} | Region: ${d.region} | Pop: ${d.population}',
                       ),
+                      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => FlagWebViewScreen(
+                              title: d.name,
+                              url: 'https://en.wikipedia.org/wiki/${Uri.encodeComponent(d.name)}',
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   );
                 },

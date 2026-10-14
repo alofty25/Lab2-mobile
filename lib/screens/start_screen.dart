@@ -61,7 +61,7 @@ class StartScreen extends StatelessWidget {
                     ),
                   );
                 },
-                child: const Text('Browse Games'),
+                child: const Text('Sign Up'),
               ),
               const SizedBox(height: 12),
               TextButton(
