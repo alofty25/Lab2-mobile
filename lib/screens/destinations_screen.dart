@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/destination.dart';
 import '../widgets/flag_image.dart';
 
@@ -16,10 +17,40 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
   List<Destination> destinations = [];
   Set<String> favoriteNames = {};
 
+  final SharedPreferencesAsync _prefs = SharedPreferencesAsync();
+  static const _favKey = 'favorite_destinations';
+
   @override
   void initState() {
     super.initState();
+    _loadFavorites();
     fetchDestinations();
+  }
+
+  Future<void> _loadFavorites() async {
+    try {
+      final savedList = await _prefs.getStringList(_favKey) ?? [];
+      setState(() {
+        favoriteNames = savedList.toSet();
+      });
+    } catch (e) {
+      print(e);
+    }
+  }
+
+  Future<void> _toggleFavorite(String name) async {
+    setState(() {
+      if (favoriteNames.contains(name)) {
+        favoriteNames.remove(name);
+      } else {
+        favoriteNames.add(name);
+      }
+    });
+    try {
+      await _prefs.setStringList(_favKey, favoriteNames.toList());
+    } catch (e) {
+      print(e);
+    }
   }
 
   Future<void> fetchDestinations() async {
@@ -86,15 +117,7 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
                                   : Icons.favorite_border,
                               color: isFavorite ? Colors.red : Colors.grey,
                             ),
-                            onPressed: () {
-                              setState(() {
-                                if (isFavorite) {
-                                  favoriteNames.remove(d.name);
-                                } else {
-                                  favoriteNames.add(d.name);
-                                }
-                              });
-                            },
+                            onPressed: () => _toggleFavorite(d.name),
                           ),
                           IconButton(
                             icon: const Icon(Icons.open_in_new, size: 20),
