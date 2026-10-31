@@ -14,6 +14,7 @@ class DestinationsScreen extends StatefulWidget {
 
 class _DestinationsScreenState extends State<DestinationsScreen> {
   List<Destination> destinations = [];
+  Set<String> favoriteNames = {};
 
   @override
   void initState() {
@@ -63,6 +64,8 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
                 padding: const EdgeInsets.all(12),
                 itemBuilder: (context, index) {
                   final d = destinations[index];
+                  final isFavorite = favoriteNames.contains(d.name);
+
                   return Card(
                     child: ListTile(
                       leading: FlagImage(
@@ -73,7 +76,32 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
                       subtitle: Text(
                         'Capital: ${d.capital} | Region: ${d.region} | Pop: ${d.population}',
                       ),
-                      trailing: const Icon(Icons.open_in_new, size: 18),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            icon: Icon(
+                              isFavorite
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                              color: isFavorite ? Colors.red : Colors.grey,
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                if (isFavorite) {
+                                  favoriteNames.remove(d.name);
+                                } else {
+                                  favoriteNames.add(d.name);
+                                }
+                              });
+                            },
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.open_in_new, size: 20),
+                            onPressed: () => _openWikiUrl(d.name),
+                          ),
+                        ],
+                      ),
                       onTap: () => _openWikiUrl(d.name),
                     ),
                   );
