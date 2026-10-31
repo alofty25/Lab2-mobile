@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/destination.dart';
 import '../widgets/flag_image.dart';
+import 'bucket_list_screen.dart';
 
 class DestinationsScreen extends StatefulWidget {
   const DestinationsScreen({super.key});
@@ -89,6 +90,25 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Explore Destinations'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.bookmark),
+            tooltip: 'My Bucket List',
+            onPressed: () {
+              final favorited = destinations
+                  .where((d) => favoriteNames.contains(d.name))
+                  .toList();
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => BucketListScreen(
+                    savedDestinations: favorited,
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: SafeArea(
         child: destinations.isEmpty
