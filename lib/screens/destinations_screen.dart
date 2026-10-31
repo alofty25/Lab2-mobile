@@ -17,7 +17,6 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
   List<Destination> destinations = [];
   Set<String> favoriteNames = {};
 
-  final SharedPreferencesAsync _prefs = SharedPreferencesAsync();
   static const _favKey = 'favorite_destinations';
 
   @override
@@ -29,10 +28,13 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
 
   Future<void> _loadFavorites() async {
     try {
-      final savedList = await _prefs.getStringList(_favKey) ?? [];
-      setState(() {
-        favoriteNames = savedList.toSet();
-      });
+      final prefs = await SharedPreferences.getInstance();
+      final savedList = prefs.getStringList(_favKey) ?? [];
+      if (mounted) {
+        setState(() {
+          favoriteNames = savedList.toSet();
+        });
+      }
     } catch (e) {
       print(e);
     }
@@ -47,7 +49,8 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
       }
     });
     try {
-      await _prefs.setStringList(_favKey, favoriteNames.toList());
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_favKey, favoriteNames.toList());
     } catch (e) {
       print(e);
     }
@@ -62,9 +65,11 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
       final fetched = dataList
           .map((e) => Destination.fromJson(e as Map<String, dynamic>))
           .toList();
-      setState(() {
-        destinations = fetched;
-      });
+      if (mounted) {
+        setState(() {
+          destinations = fetched;
+        });
+      }
     } catch (e) {
       print(e);
     }
