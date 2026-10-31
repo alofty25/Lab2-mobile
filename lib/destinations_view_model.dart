@@ -1,4 +1,12 @@
 // ignore_for_file: avoid_print
+/*
+| Feature / Difference          | SharedPreferencesAsync                     | SharedPreferencesWithCache                 |
+| :---------------------------- | :----------------------------------------- | :----------------------------------------- |
+| Return Type of `getStringList` | `Future<List<String>?>` (Must use `await`) | `List<String>?` (Instant synchronous read) |
+| Disk Read Behavior            | Reads directly from disk on every call     | Loads keys into memory cache once on create|
+| `allowList` Restriction       | Reads any key without restriction          | Only caches keys specified in `allowList`  |
+*/
+
 import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,6 +19,7 @@ class DestinationsViewModel extends ChangeNotifier {
   bool isLoading = true;
   String? errorMessage;
 
+  SharedPreferencesWithCache? _prefs;
   static const _favKey = 'favorite_destinations';
 
   List<Destination> get savedDestinations {
@@ -34,8 +43,12 @@ class DestinationsViewModel extends ChangeNotifier {
 
   Future<void> loadFavorites() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final savedList = prefs.getStringList(_favKey) ?? [];
+      _prefs = await SharedPreferencesWithCache.create(
+        cacheOptions: const SharedPreferencesWithCacheOptions(
+          allowList: {_favKey},
+        ),
+      );
+      final savedList = _prefs?.getStringList(_favKey) ?? [];
       favoriteNames = savedList.toSet();
       notifyListeners();
     } catch (e) {
@@ -88,8 +101,7 @@ class DestinationsViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setStringList(_favKey, favoriteNames.toList());
+      await _prefs?.setStringList(_favKey, favoriteNames.toList());
     } catch (e) {
       print(e);
     }
