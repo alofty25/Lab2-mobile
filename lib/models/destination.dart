@@ -13,6 +13,26 @@ class Destination {
     required this.flagUrl,
   });
 
+  Map<String, dynamic> toMap() {
+    return {
+      'name': name,
+      'capital': capital,
+      'region': region,
+      'population': population,
+      'flagUrl': flagUrl,
+    };
+  }
+
+  factory Destination.fromMap(Map<String, dynamic> map) {
+    return Destination(
+      name: (map['name'] ?? '') as String,
+      capital: (map['capital'] ?? 'N/A') as String,
+      region: (map['region'] ?? '') as String,
+      population: (map['population'] ?? 0) as int,
+      flagUrl: (map['flagUrl'] ?? '') as String,
+    );
+  }
+
   factory Destination.fromJson(Map<String, dynamic> json) {
     String capitalValue = 'N/A';
     if (json['capital'] != null) {

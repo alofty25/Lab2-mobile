@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/destination.dart';
 import '../widgets/flag_image.dart';
+import '../db_helper.dart';
 import 'bucket_list_screen.dart';
 
 class DestinationsScreen extends StatefulWidget {
@@ -24,6 +25,7 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
   void initState() {
     super.initState();
     _loadFavorites();
+    _loadCachedDestinations();
     fetchDestinations();
   }
 
@@ -34,6 +36,19 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
       if (mounted) {
         setState(() {
           favoriteNames = savedList.toSet();
+        });
+      }
+    } catch (e) {
+      print(e);
+    }
+  }
+
+  Future<void> _loadCachedDestinations() async {
+    try {
+      final cached = await DBHelper.getCachedDestinations();
+      if (mounted && destinations.isEmpty && cached.isNotEmpty) {
+        setState(() {
+          destinations = cached;
         });
       }
     } catch (e) {
@@ -71,6 +86,7 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
           destinations = fetched;
         });
       }
+      await DBHelper.cacheDestinations(fetched);
     } catch (e) {
       print(e);
     }
