@@ -1,8 +1,6 @@
 class Validators {
   static String? validateName(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Name is required';
-    }
+    if (value == null || value.isEmpty) return 'Name is required';
     return null;
   }
 
@@ -14,20 +12,17 @@ class Validators {
   }
 
   static String? validatePhone(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Phone number is required';
-    }
+    if (value == null || value.isEmpty) return 'Phone number is required';
     return null;
   }
 
   static String? validateGamingStyle(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Tell us your gaming style';
-    }
+    if (value == null || value.isEmpty) return 'Tell us your gaming style';
     return null;
   }
 
-  static String? validateTravelStyle(String? value) {
-    return validateGamingStyle(value);
+  static String? validatePassword(String? value) {
+    if (value == null || value.length < 6) return 'Password must be at least 6 characters';
+    return null;
   }
 }

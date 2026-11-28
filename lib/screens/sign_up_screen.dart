@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import '../utils/validators.dart';
+import '../services/presence_service.dart';
 import 'welcome_screen.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -16,6 +19,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _gamingStyleController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _emailController.text = FirebaseAuth.instance.currentUser?.email ?? '';
+  }
 
   @override
   void dispose() {
@@ -54,6 +63,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     decoration: const InputDecoration(
                       labelText: 'Email',
                     ),
+                    readOnly: true,
                     validator: Validators.validateEmail,
                   ),
                   const SizedBox(height: 16),
@@ -76,7 +86,19 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ElevatedButton(
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
-                        Navigator.push(
+                        final user = FirebaseAuth.instance.currentUser;
+                        if (user != null) {
+                          FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+                            'userId': user.uid,
+                            'name': _nameController.text.trim(),
+                            'email': _emailController.text.trim(),
+                            'phone': _phoneController.text.trim(),
+                            'gamingStyle': _gamingStyleController.text.trim(),
+                            'createdAt': FieldValue.serverTimestamp(),
+                          }).catchError((e) => debugPrint('Not saved: $e'));
+                          PresenceService.start();
+                        }
+                        Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
                             builder: (context) => WelcomeScreen(

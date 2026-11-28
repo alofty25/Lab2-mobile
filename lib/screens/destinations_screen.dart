@@ -4,6 +4,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../destinations_view_model.dart';
 import '../widgets/flag_image.dart';
 import 'bucket_list_screen.dart';
+import 'profile_screen.dart';
+import 'buddies_screen.dart';
 
 class DestinationsScreen extends StatefulWidget {
   const DestinationsScreen({super.key});
@@ -45,6 +47,20 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
           appBar: AppBar(
             title: const Text('Explore Destinations'),
             actions: [
+              IconButton(
+                icon: const Icon(Icons.groups),
+                tooltip: 'Buddies',
+                onPressed: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const BuddiesScreen()));
+                },
+              ),
+              IconButton(
+                icon: const Icon(Icons.person),
+                tooltip: 'My Profile',
+                onPressed: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfileScreen()));
+                },
+              ),
               IconButton(
                 icon: const Icon(Icons.bookmark),
                 tooltip: 'My Bucket List',
