@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSMotionUsageDescription</key>
+	<string>Wanderly reads motion sensors for the Sensor Lab.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Wanderly uses your location to list cafes near you and let you check in.</string>
 </dict>
 </plist>
