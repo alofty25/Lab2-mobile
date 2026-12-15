@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lab2_test/state/theme_controller.dart';
 
-// Lab 8, Task 3: unit tests for the ThemeController.
-// Every test follows Arrange · Act · Assert.
 void main() {
   group('ThemeController', () {
     test('starts in light mode', () {
