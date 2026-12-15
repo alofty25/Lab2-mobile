@@ -1,5 +1,7 @@
 # GameWorld App
 
+> **Lab 6 (Sensors, Location & Nearby Cafes):** see [LAB6.md](LAB6.md) for what was implemented and how to test it.
+
 ## Security Rules Setup
 
 **Firestore Rules:**

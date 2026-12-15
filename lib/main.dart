@@ -2,9 +2,13 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'screens/start_screen.dart';
 import 'services/presence_service.dart';
+import 'state/favorites_cubit.dart';
+import 'state/theme_controller.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,7 +21,18 @@ void main() async {
   if (FirebaseAuth.instance.currentUser != null) {
     PresenceService.start();
   }
-  runApp(const GameVerseApp());
+  // Lab 8, Tasks 1 + 2: shared state lives above every route.
+  // Changed this? Hot restart (hot reload does not run main() again).
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ThemeController()),
+        // ..load() calls load() but still hands the Cubit to BlocProvider.
+        BlocProvider(create: (_) => FavoritesCubit()..load()),
+      ],
+      child: const GameVerseApp(),
+    ),
+  );
 }
 
 class GameVerseApp extends StatefulWidget {
@@ -28,8 +43,6 @@ class GameVerseApp extends StatefulWidget {
 }
 
 class _GameVerseAppState extends State<GameVerseApp> with WidgetsBindingObserver {
-  ThemeMode _themeMode = ThemeMode.light;
-
   @override
   void initState() {
     super.initState();
@@ -51,13 +64,6 @@ class _GameVerseAppState extends State<GameVerseApp> with WidgetsBindingObserver
     }
   }
 
-  void _toggleTheme() {
-    setState(() {
-      _themeMode =
-          _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     const seedColor = Colors.deepPurple;
@@ -77,8 +83,9 @@ class _GameVerseAppState extends State<GameVerseApp> with WidgetsBindingObserver
         ),
         useMaterial3: true,
       ),
-      themeMode: _themeMode,
-      home: StartScreen(onToggleTheme: _toggleTheme),
+      // watch(): this MaterialApp rebuilds whenever the theme toggles.
+      themeMode: context.watch<ThemeController>().mode,
+      home: const StartScreen(),
     );
   }
 }

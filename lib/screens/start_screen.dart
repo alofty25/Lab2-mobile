@@ -3,9 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'auth_screen.dart';
 
 class StartScreen extends StatelessWidget {
-  final VoidCallback onToggleTheme;
-
-  const StartScreen({super.key, required this.onToggleTheme});
+  const StartScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -67,14 +65,6 @@ class StartScreen extends StatelessWidget {
                   }
                 },
                 child: const Text('Get Started'),
-              ),
-              const SizedBox(height: 12),
-              TextButton(
-                style: TextButton.styleFrom(
-                  foregroundColor: colorScheme.primary,
-                ),
-                onPressed: onToggleTheme,
-                child: const Text('Toggle theme'),
               ),
             ],
           ),
